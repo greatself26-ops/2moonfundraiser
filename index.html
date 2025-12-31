@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>2 Moon Fundraiser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    color: #f5d27a;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow {
+    0% { box-shadow: 0 0 10px #d4af37; }
+    50% { box-shadow: 0 0 25px #f5d27a; }
+    100% { box-shadow: 0 0 10px #d4af37; }
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 30px;
+    animation: fadeIn 1s ease;
+}
+.logo img {
+    width: 120px;
+    border-radius: 10px;
+    border: 2px solid #d4af37;
+    animation: glow 3s infinite;
+}
+
+/* Profile */
+.profile-section {
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 1.5s ease;
+}
+.profile-pic img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px solid #d4af37;
+    object-fit: cover;
+    margin-bottom: 20px;
+    animation: glow 4s infinite;
+}
+.story {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 80%;
+    max-width: 700px;
+    background: #222;
+    border-radius: 30px;
+    margin: 40px auto 10px;
+    overflow: hidden;
+}
+.progress-bar {
+    height: 24px;
+    width: 0%;
+    background: linear-gradient(90deg, #d4af37, #f5d27a);
+    transition: width 0.6s ease;
+}
+.progress-text {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Admin Panel (Hidden) */
+#adminPanel {
+    display: none;
+    text-align: center;
+    margin-bottom: 40px;
+}
+#adminPanel input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    margin: 6px;
+    width: 230px;
+}
+#adminPanel button {
+    padding: 10px 30px;
+    border-radius: 20px;
+    background: #d4af37;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+#adminPanel button:hover {
+    background: #f5d27a;
+}
+
+/* Donate */
+.donate-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.razorpay-payment-button {
+    background: #d4af37 !important;
+    color: #000 !important;
+    padding: 14px 45px !important;
+    border-radius: 30px !important;
+    font-weight: bold !important;
+    animation: glow 2.5s infinite;
+}
+
+/* Projects */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    padding: 60px 10%;
+}
+.project-card {
+    background: #141414;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(212,175,55,0.6);
+}
+
+/* Footer */
+footer {
+    background: #050505;
+    padding: 35px;
+    text-align: center;
+}
+.footer-btn {
+    display: inline-block;
+    margin: 12px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.website-btn {
+    background: #d4af37;
+    color: #000;
+}
+.whatsapp-btn {
+    background: #25D366;
+    color: #000;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.jpg" alt="Logo" ondblclick="toggleAdminPanel()" />
+
+    </div>
+</header>
+
+<section class="profile-section">
+    <div class="profile-pic">
+        <img src="profile.jpg" alt="Profile Picture">
+    </div>
+    <div class="story">
+        I believe true success is not measured by what we achieve for ourselves, but by what we build for others.
+
+My professional journey taught me discipline and resilience, but my heart has always been drawn to a bigger purpose.<br>I dream of creating a self-sustaining world where homeless individuals are given dignity, skills, and hope—not charity, but a chance to stand on their own. A world where stray dogs and vulnerable animals are protected, loved, and never forgotten.
+
+Through eco-friendly products and afforestation, I want to heal both lives and the land we share.<br> This vision is born from compassion—for people, for animals, and for the earth itself.<br>
+
+This vision cannot wait.<br>
+Every day without support is another day someone sleeps hungry, and another animal is left without care. Your donation today can provide shelter, food, medical care, and sustainable work—right now. Even the smallest contribution moves this mission forward. Act today and become part of a change that saves lives and restores hope.
+    </div>
+</section>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="progress-text" id="progressText"></div>
+
+<!-- ADMIN PANEL (HIDDEN) -->
+<div id="adminPanel">
+    <input type="password" id="adminPass" placeholder="Admin Password"><br>
+    <input type="number" id="adminAmount" placeholder="Total Raised (₹)"><br>
+    <button onclick="updateProgressAdmin()">Update Progress</button>
+</div>
+
+<section class="donate-section">
+    <form>
+        <script src="https://checkout.razorpay.com/v1/payment-button.js"
+            data-payment_button_id="pl_Rx3DgHmSp1Xlpr" async>
+        </script>
+    </form>
+</section>
+
+<section class="projects">
+    <div class="project-card">
+        <h3>Self Sustained Farm</h3>
+        <p>This fundraiser supports the creation of a 2-acre self-sustainable farm—designed to generate food, income, and resources on its own. Donate now to help build a foundation that delivers lasting impact, not temporary relief.</p>
+    </div>
+    <div class="project-card">
+        <h3>Afforestation</h3>
+        <p>Support afforestation efforts that restore green cover, improve soil and air quality, and create long-term environmental impact. Your donation helps plant and protect trees that will sustain ecosystems for decades.</p>
+    </div>
+    <div class="project-card">
+        <h3>Dog Shelter</h3>
+        <p>Support the creation of a dog shelter that provides safety, food, and medical care to stray and abandoned dogs. Your donation helps build a secure space where dogs can heal, live with dignity, and be protected long-term.</p>
+    </div>
+    <div class="project-card">
+        <h3>Homeless Shelter</h3>
+        <p>Support the creation of a homeless shelter that provides safe accommodation, meals, and basic care to individuals in need. Your donation helps build a stable space where lives can begin to rebuild.</p>
+    </div>
+</section>
+
+<footer>
+    <a href="https://2-moon-automotive.netlify.app/" class="footer-btn website-btn">Visit Website</a>
+    <a href="https://wa.me/919003979426" class="footer-btn whatsapp-btn">WhatsApp</a>
+</footer>
+
+<script>
+/* CONFIG */
+const TARGET_AMOUNT = 20000000; // ₹2 Crore
+const ADMIN_PASSWORD = "Kabi2026"; // 🔐 CHANGE THIS
+
+/* ELEMENTS */
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+
+/* INITIAL AMOUNT */
+let currentAmount = 2200000;
+
+/* RENDER FUNCTION */
+function renderProgress(amount) {
+    const percent = Math.min((amount / TARGET_AMOUNT) * 100, 100);
+    progressBar.style.width = percent + "%";
+    progressText.innerText =
+        `Raised: ₹${amount.toLocaleString()} of ₹${TARGET_AMOUNT.toLocaleString()}`;
+}
+renderProgress(currentAmount);
+
+/* ADMIN UPDATE */
+function updateProgressAdmin() {
+    const pass = document.getElementById("adminPass").value;
+    const amount = Number(document.getElementById("adminAmount").value);
+
+    if (pass !== ADMIN_PASSWORD) {
+        alert("Incorrect admin password");
+        return;
+    }
+    if (amount < 0 || amount > TARGET_AMOUNT) {
+        alert("Enter amount between 0 and ₹2,00,00,000");
+        return;
+    }
+
+    currentAmount = amount;
+    renderProgress(currentAmount);
+    alert("Progress updated successfully");
+}
+
+/* SECRET KEY: CTRL + SHIFT + A */
+document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey && e.shiftKey && e.key === "A") {
+        const panel = document.getElementById("adminPanel");
+        panel.style.display = panel.style.display === "none" ? "block" : "none";
+        alert("Admin Panel Toggled");
+    }
+});
+</script>
+
+</body>
+</html>
